@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aop-toolkit"
+version = "0.1.0"
+description = "Agent Oversight Protocol - a universal connector for assessing how people manage their AI agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Proprietary"}
+authors = [{ name = "CMI" }]
+keywords = ["ai", "agents", "governance", "oversight", "management", "opentelemetry"]
+dependencies = []   # pure-stdlib core; adapters bring their own optional deps
+
+[project.optional-dependencies]
+otel = ["opentelemetry-sdk"]
+report = ["jinja2"]
+
+[project.scripts]
+aop = "aop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
